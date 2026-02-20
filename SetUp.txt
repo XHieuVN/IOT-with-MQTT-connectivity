@@ -1,0 +1,22 @@
+//////////////////////////////////////////////////////////////////////////////////
+///Mở port 1883 trên Firewall (để ESP32 kết nối)
+
+Chạy PowerShell Run as Administrator và nhập:
+
+netsh advfirewall firewall add rule name="Mosquitto MQTT" dir=in action=allow protocol=TCP localport=1883
+
+////Chạy Mosquitto Broker
+
+Mở CMD như Administrator và chạy: // cáinayf là chạy trong nền
+
+net start mosquitto
+
+////Cách chạy service IOT local trên máy
+
+Bật broker Mosquitto trước:
+
+mosquitto -c "D:\Program Files\mosquitto\mosquitto.conf" -v
+
+Chạy server:
+
+python ServiceIOT.py
